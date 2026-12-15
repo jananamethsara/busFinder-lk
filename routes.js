@@ -3,9 +3,11 @@
   BusFinder LK - Complete Routes
   Total unique route pairs: 53
 
-  Search works in both directions through index.html.
-  Booking availability must be checked
-  on each provider's website.
+  Rathna Travels added to:
+  Colombo ↔ Jaffna
+  Colombo ↔ Vavuniya
+  Colombo ↔ Mullaitivu
+  Colombo ↔ Mannar
 */
 
 // Booking website helper
@@ -54,6 +56,13 @@ const Nuwantha = () =>
 const SLTB = () =>
   bookingSite("SLTB eSeat", "https://sltb.eseat.lk");
 
+// NEW: Rathna Travels
+const RathnaTravels = () =>
+  bookingSite(
+    "Rathna Travels",
+    "https://www.rathnatravels.lk"
+  );
+
 // All routes
 const busRoutes = [
 
@@ -63,6 +72,7 @@ const busRoutes = [
     to: "Jaffna",
     websites: [
       Magiya(),
+      RathnaTravels(),
       BookMyBus(),
       BusSeat(),
       BusLK()
@@ -228,6 +238,7 @@ const busRoutes = [
     to: "Vavuniya",
     websites: [
       Magiya(),
+      RathnaTravels(),
       HelloBooking(),
       BusLK(),
       BusSeat()
@@ -463,6 +474,7 @@ const busRoutes = [
     to: "Mannar",
     websites: [
       Magiya(),
+      RathnaTravels(),
       BookMyBus(),
       BusLK()
     ]
@@ -491,6 +503,7 @@ const busRoutes = [
     from: "Colombo",
     to: "Mulativu",
     websites: [
+      RathnaTravels(),
       BookMyBus()
     ]
   },
@@ -724,7 +737,6 @@ const busRoutes = [
 
 /*
   WEBSITE CLEANUP
-
   1. Remove duplicate website entries
   2. Keep Magiya.lk first
   3. Add SLTB eSeat to online routes
