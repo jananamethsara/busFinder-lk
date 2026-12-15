@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -968,19 +969,46 @@
     // BUILD BOOKING URL WITH SEARCH DETAILS
 
     function buildBookingUrl(website, from, to, date) {
-      try {
-        const bookingUrl = new URL(website.url);
 
-        bookingUrl.searchParams.set("from", from);
-        bookingUrl.searchParams.set("to", to);
-        bookingUrl.searchParams.set("date", date);
+      // MAGIYA.LK - COLOMBO TO JAFFNA
+      // Colombo pickup point: Pettah Bus Stand
+      // These IDs are taken from the working Magiya URL provided.
 
-        return bookingUrl.toString();
+      const isMagiya =
+        website.url &&
+        website.url.toLowerCase().includes("magiya.lk");
 
-      } catch (error) {
-        console.error("Invalid booking website URL:", website.url);
+      if (isMagiya) {
+
+        if (from === "Colombo" && to === "Jaffna") {
+
+          const magiyaUrl = new URL(
+            "https://www.magiya.lk/journeys/search"
+          );
+
+          magiyaUrl.searchParams.set("pickup_id", "1863");
+          magiyaUrl.searchParams.set("destination_id", "650");
+          magiyaUrl.searchParams.set("date_of_journey", date);
+          magiyaUrl.searchParams.set("from_city_name", "Pettah Bus Stand");
+          magiyaUrl.searchParams.set("to_city_name", "Jaffna");
+          magiyaUrl.searchParams.set("pickup_id_proximity", "5");
+          magiyaUrl.searchParams.set("destination_id_proximity", "5");
+          magiyaUrl.searchParams.set("dep_time_order", "0");
+          magiyaUrl.searchParams.set("operator_filter", "0");
+
+          return magiyaUrl.toString();
+        }
+
+        // Other Magiya routes are not mapped yet.
+        // Do not send unsupported or guessed parameters.
         return website.url;
       }
+
+      // OTHER BOOKING WEBSITES
+      // Keep their original URLs until their actual
+      // search URL formats are confirmed.
+
+      return website.url;
     }
 
     // DISPLAY BOOKING WEBSITES
@@ -1008,8 +1036,21 @@
         status.textContent = "Route information: " + website.status;
 
         const note = document.createElement("p");
-        note.textContent =
-          "Your selected route and travel date will be sent to the booking website if supported.";
+
+        if (
+          website.url &&
+          website.url.toLowerCase().includes("magiya.lk") &&
+          from === "Colombo" &&
+          to === "Jaffna"
+        ) {
+          note.textContent =
+            "Colombo pickup: Pettah Bus Stand. " +
+            "Your selected travel date and destination will be pre-filled on Magiya.lk.";
+
+        } else {
+          note.textContent =
+            "Your selected route and travel date will be sent to the booking website if supported.";
+        }
 
         const link = document.createElement("a");
         link.href = buildBookingUrl(website, from, to, date);
