@@ -3,15 +3,24 @@
 <html lang="en">
 
 <head>
+
   <meta name="google-site-verification" content="Pt8rGmiYwJlbAkQ9Vo9DFEYo0d7Wk0ofWBgbAN2iBiw" />
+  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>BusFinder LK</title>
 
   <style>
-    * { box-sizing: border-box; }
+    /* GENERAL */
 
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -27,8 +36,15 @@
       text-align: center;
     }
 
-    header h1 { font-size: 32px; margin-bottom: 10px; }
-    header p { color: #d5eaf2; font-size: 16px; }
+    header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #d5eaf2;
+      font-size: 16px;
+    }
 
     .container {
       background: white;
@@ -40,7 +56,10 @@
       position: relative;
     }
 
-    h2 { margin-top: 0; color: #123b5d; }
+    h2 {
+      margin-top: 0;
+      color: #123b5d;
+    }
 
     label {
       display: block;
@@ -50,7 +69,8 @@
       font-size: 14px;
     }
 
-    input, button {
+    input,
+    button {
       width: 100%;
       padding: 14px;
       border-radius: 9px;
@@ -79,14 +99,22 @@
       transition: background 0.2s;
     }
 
-    button:hover { background: #065d4b; }
+    button:hover {
+      background: #065d4b;
+    }
 
-    button:focus-visible, a:focus-visible {
+    button:focus-visible,
+    a:focus-visible {
       outline: 3px solid #123b5d;
       outline-offset: 3px;
     }
 
-    .navbar { background: #123b5d; padding: 16px 20px; }
+    /* NAVIGATION */
+
+    .navbar {
+      background: #123b5d;
+      padding: 16px 20px;
+    }
 
     .nav-container {
       max-width: 1100px;
@@ -104,7 +132,10 @@
       text-decoration: none;
     }
 
-    .nav-links { display: flex; gap: 25px; }
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
 
     .nav-links a {
       color: white;
@@ -112,7 +143,11 @@
       font-size: 15px;
     }
 
-    .nav-links a:hover { color: #7ce4cf; }
+    .nav-links a:hover {
+      color: #7ce4cf;
+    }
+
+    /* SEARCH FORM */
 
     .swap-btn {
       background: #e9f3f7;
@@ -121,7 +156,9 @@
       margin-top: 15px;
     }
 
-    .swap-btn:hover { background: #d6eaf1; }
+    .swap-btn:hover {
+      background: #d6eaf1;
+    }
 
     .clear-btn {
       background: #e2e8f0;
@@ -129,9 +166,15 @@
       margin-top: 12px;
     }
 
-    .clear-btn:hover { background: #cbd5e1; }
+    .clear-btn:hover {
+      background: #cbd5e1;
+    }
 
-    .city-search { position: relative; }
+    /* CITY AUTOCOMPLETE */
+
+    .city-search {
+      position: relative;
+    }
 
     .city-suggestions {
       display: none;
@@ -163,10 +206,13 @@
       cursor: pointer;
     }
 
-    .city-option:hover, .city-option:focus {
+    .city-option:hover,
+    .city-option:focus {
       background: #e9f3f7;
       color: #123b5d;
     }
+
+    /* SEARCH RESULTS */
 
     #result {
       margin-top: 28px;
@@ -182,10 +228,18 @@
       margin: 20px 0;
     }
 
-    .search-summary h3 { color: #123b5d; margin: 0 0 10px; }
-    .search-summary p { color: #334155; margin: 7px 0; }
+    .search-summary h3 {
+      color: #123b5d;
+      margin: 0 0 10px;
+    }
 
-    .website-count, .phone-count {
+    .search-summary p {
+      color: #334155;
+      margin: 7px 0;
+    }
+
+    .website-count,
+    .phone-count {
       display: inline-block;
       background: #d1fae5;
       color: #065f46 !important;
@@ -217,7 +271,10 @@
       overflow-wrap: anywhere;
     }
 
-    .result-card strong { font-size: 18px; color: #123b5d; }
+    .result-card strong {
+      font-size: 18px;
+      color: #123b5d;
+    }
 
     .result-card p {
       color: #526477;
@@ -236,13 +293,17 @@
       font-weight: bold;
     }
 
-    .website-link:hover { background: #065d4b; }
+    .website-link:hover {
+      background: #065d4b;
+    }
 
     .source-link {
       color: #176b85;
       text-decoration: underline;
       font-size: 14px;
     }
+
+    /* PHONE BOOKING BUSES */
 
     .phone-bus-card {
       background: #ffffff;
@@ -260,8 +321,16 @@
       font-size: 20px;
     }
 
-    .bus-detail { margin: 10px 0; color: #334155; line-height: 1.6; }
-    .bus-detail-title { font-weight: bold; color: #123b5d; }
+    .bus-detail {
+      margin: 10px 0;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .bus-detail-title {
+      font-weight: bold;
+      color: #123b5d;
+    }
 
     .departure-times {
       display: flex;
@@ -315,6 +384,8 @@
       line-height: 1.6;
     }
 
+    /* NOTICES */
+
     .booking-notice {
       background: #f8fafc;
       border-left: 4px solid #087e65;
@@ -325,7 +396,8 @@
       line-height: 1.6;
     }
 
-    .no-routes-message, .info-message {
+    .no-routes-message,
+    .info-message {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       border-radius: 12px;
@@ -344,6 +416,8 @@
       font-weight: 500;
     }
 
+    /* FEATURED ROUTES */
+
     .popular-section {
       max-width: 950px;
       margin: 40px auto;
@@ -351,8 +425,13 @@
       text-align: center;
     }
 
-    .popular-section h2 { color: #123b5d; }
-    .popular-section > p { color: #64748b; }
+    .popular-section h2 {
+      color: #123b5d;
+    }
+
+    .popular-section > p {
+      color: #64748b;
+    }
 
     .popular-grid {
       display: grid;
@@ -369,8 +448,16 @@
       border: 1px solid #e2e8f0;
     }
 
-    .popular-card h3 { color: #123b5d; font-size: 18px; }
-    .popular-card button { margin-top: 12px; }
+    .popular-card h3 {
+      color: #123b5d;
+      font-size: 18px;
+    }
+
+    .popular-card button {
+      margin-top: 12px;
+    }
+
+    /* BOOKING PLATFORMS */
 
     .platforms-section {
       max-width: 950px;
@@ -379,8 +466,13 @@
       text-align: center;
     }
 
-    .platforms-section h2 { color: #123b5d; }
-    .platforms-section > p { color: #64748b; }
+    .platforms-section h2 {
+      color: #123b5d;
+    }
+
+    .platforms-section > p {
+      color: #64748b;
+    }
 
     .platform-grid {
       display: grid;
@@ -397,7 +489,10 @@
       border: 1px solid #e2e8f0;
     }
 
-    .platform-card h3 { color: #123b5d; font-size: 18px; }
+    .platform-card h3 {
+      color: #123b5d;
+      font-size: 18px;
+    }
 
     .platform-card a {
       display: inline-block;
@@ -409,7 +504,11 @@
       margin-top: 10px;
     }
 
-    .platform-card a:hover { background: #065d4b; }
+    .platform-card a:hover {
+      background: #065d4b;
+    }
+
+    /* ABOUT */
 
     .about-section {
       max-width: 900px;
@@ -421,8 +520,14 @@
       text-align: center;
     }
 
-    .about-section h2 { color: #123b5d; }
-    .about-section p { color: #526477; line-height: 1.8; }
+    .about-section h2 {
+      color: #123b5d;
+    }
+
+    .about-section p {
+      color: #526477;
+      line-height: 1.8;
+    }
 
     footer {
       text-align: center;
@@ -431,9 +536,16 @@
       padding: 20px;
     }
 
+    /* MOBILE RESPONSIVE */
+
     @media (max-width: 700px) {
-      header { padding: 35px 15px 75px; }
-      header h1 { font-size: 27px; }
+      header {
+        padding: 35px 15px 75px;
+      }
+
+      header h1 {
+        font-size: 27px;
+      }
 
       .container {
         margin: -40px 15px 25px;
@@ -451,40 +563,64 @@
         gap: 15px;
       }
 
-      .nav-logo { font-size: 18px; }
+      .nav-logo {
+        font-size: 18px;
+      }
 
       .about-section {
         margin: 25px 15px;
         padding: 25px;
       }
 
-      .platform-grid { grid-template-columns: repeat(2, 1fr); }
+      .platform-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 600px) {
-      .popular-grid { grid-template-columns: 1fr; }
-      .popular-section { padding: 15px; }
-      .container { padding: 20px; }
+      .popular-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .popular-section {
+        padding: 15px;
+      }
+
+      .container {
+        padding: 20px;
+      }
 
       .container h2 {
         font-size: 22px;
         line-height: 1.4;
       }
 
-      #from, #to, #date, .container button {
+      #from,
+      #to,
+      #date,
+      .container button {
         min-height: 48px;
         font-size: 16px;
       }
 
-      .container label { margin-top: 18px; }
-      .city-suggestions { max-height: 180px; }
+      .container label {
+        margin-top: 18px;
+      }
+
+      .city-suggestions {
+        max-height: 180px;
+      }
 
       .city-option {
         padding: 14px;
         font-size: 16px;
       }
 
-      .search-summary, .result-card, .phone-bus-card { padding: 16px; }
+      .search-summary,
+      .result-card,
+      .phone-bus-card {
+        padding: 16px;
+      }
 
       .website-link {
         display: block;
@@ -492,25 +628,35 @@
         padding: 13px 16px;
       }
 
-      .website-count, .phone-count {
+      .website-count,
+      .phone-count {
         font-size: 13px;
         padding: 8px 12px;
       }
 
-      .phone-number-link { font-size: 15px; }
+      .phone-number-link {
+        font-size: 15px;
+      }
     }
 
     @media (max-width: 420px) {
-      .platform-grid { grid-template-columns: 1fr; }
+      .platform-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 
 <body>
 
+  <!-- NAVIGATION -->
+
   <nav class="navbar">
     <div class="nav-container">
-      <a href="#home" class="nav-logo">🚌 BusFinder LK</a>
+
+      <a href="#home" class="nav-logo">
+        🚌 BusFinder LK
+      </a>
 
       <div class="nav-links">
         <a href="#home">Home</a>
@@ -519,60 +665,941 @@
         <a href="#platforms">Platforms</a>
         <a href="#about">About</a>
       </div>
+
     </div>
   </nav>
 
+  <!-- HEADER -->
+
   <header id="home">
     <h1>🚌 BusFinder LK</h1>
-    <p>Find Bus Booking Websites and Phone Booking Buses</p>
+    <p>
+      Find Bus Booking Websites and Phone Booking Buses
+    </p>
   </header>
 
+  <!-- SEARCH FORM -->
+
   <div class="container" id="search">
+
     <h2>Search Bus Routes</h2>
 
     <label for="from">From</label>
+
     <div class="city-search">
-      <input type="text" id="from" placeholder="Type departure city..." autocomplete="off">
-      <div id="fromSuggestions" class="city-suggestions"></div>
+      <input
+        type="text"
+        id="from"
+        placeholder="Type departure city..."
+        autocomplete="off"
+      >
+
+      <div
+        id="fromSuggestions"
+        class="city-suggestions"
+      ></div>
     </div>
 
-    <button type="button" class="swap-btn" onclick="swapLocations()">
+    <button
+      type="button"
+      class="swap-btn"
+      onclick="swapLocations()"
+    >
       ↕ Swap Locations
     </button>
 
     <label for="to">To</label>
+
     <div class="city-search">
-      <input type="text" id="to" placeholder="Type destination city..." autocomplete="off">
-      <div id="toSuggestions" class="city-suggestions"></div>
+      <input
+        type="text"
+        id="to"
+        placeholder="Type destination city..."
+        autocomplete="off"
+      >
+
+      <div
+        id="toSuggestions"
+        class="city-suggestions"
+      ></div>
     </div>
 
     <label for="date">Travel Date</label>
+
     <input type="date" id="date">
 
-    <button type="button" onclick="searchBus()">Search Bus Routes</button>
+    <button type="button" onclick="searchBus()">
+      Search Bus Routes
+    </button>
 
-    <button type="button" class="clear-btn" onclick="clearSearch()">
+    <button
+      type="button"
+      class="clear-btn"
+      onclick="clearSearch()"
+    >
       Clear Search
     </button>
 
     <div id="result" aria-live="polite"></div>
+
   </div>
 
+  <!-- FEATURED ROUTES -->
+
   <section class="popular-section" id="popular">
+
     <h2>🚌 Featured Bus Routes</h2>
-    <p>Select a route to quickly fill your search.</p>
+
+    <p>
+      Select a route to quickly fill your search.
+    </p>
+
     <div class="popular-grid" id="popularRoutes"></div>
+
   </section>
 
+  <!-- BOOKING PLATFORMS -->
+
   <section class="platforms-section" id="platforms">
+
     <h2>🚌 All Booking Websites</h2>
-    <p>Explore bus booking platforms in Sri Lanka.</p>
+
+    <p>
+      Explore bus booking platforms in Sri Lanka.
+    </p>
+
     <div class="platform-grid" id="allBookingPlatforms"></div>
   </section>
 
-  <script src="routes.js"></script>
+  <!-- LOAD BUS ROUTES DATA -->
 
   <script>
+/*
+  BusFinder LK - Complete Routes
+  Total unique route pairs: 53
+
+  Search works in both directions through index.html.
+  Booking availability must be checked
+  on each provider's website.
+*/
+
+// Booking website helper
+function bookingSite(name, url, verified = false) {
+  return {
+    name: name,
+    url: url,
+    status: "Check route on booking website",
+    verified: verified,
+    source: url,
+    lastChecked: null
+  };
+}
+
+// Booking websites
+const Magiya = () =>
+  bookingSite("Magiya.lk", "https://magiya.lk/journeys/search");
+
+const Superline = () =>
+  bookingSite("Superline.lk", "https://www.superline.lk/");
+
+const BookMyBus = () =>
+  bookingSite("BookMyBus.lk", "https://bookmybus.lk");
+
+const WayToGo = () =>
+  bookingSite("WayToGo.lk", "https://waytogo.lk");
+
+const RADBookings = () =>
+  bookingSite("RADBookings.lk", "https://radbookings.lk");
+
+const BusSeat = () =>
+  bookingSite("BusSeat.lk", "https://busseat.lk");
+
+const BusLK = () =>
+  bookingSite("Bus.lk", "https://bus.lk");
+
+const HelloBooking = () =>
+  bookingSite("HelloBooking", "https://hellobooking.lk");
+
+const Nuwantha = () =>
+  bookingSite(
+    "Nuwantha Enterprises",
+    "https://nuwanthaenterprises.com"
+  );
+
+const SLTB = () =>
+  bookingSite("SLTB eSeat", "https://sltb.eseat.lk");
+
+// Rathna Travels
+const RathnaTravels = () =>
+  bookingSite("Rathna Travels", "https://www.rathnatravels.lk");
+
+// All routes
+const busRoutes = [
+
+  // 1. Colombo ↔ Jaffna
+  {
+    from: "Colombo",
+    to: "Jaffna",
+    websites: [
+      Magiya(),
+      RathnaTravels(),
+      BookMyBus(),
+      BusSeat(),
+      BusLK()
+    ]
+  },
+
+  // 2. Colombo ↔ Kandy
+  {
+    from: "Colombo",
+    to: "Kandy",
+    websites: [
+      Magiya(),
+      bookingSite(
+        "Bus.lk",
+        "https://bus.lk/bus-tickets/colombo-to-kandy",
+        true
+      ),
+      WayToGo()
+    ]
+  },
+
+  // 3. Colombo ↔ Trincomalee
+  {
+    from: "Colombo",
+    to: "Trincomalee",
+    websites: [
+      Magiya(),
+      BookMyBus(),
+      Superline(),
+      bookingSite(
+        "Soyuru Sampath (via Magiya)",
+        "https://magiya.lk/journeys/search"
+      ),
+      HelloBooking(),
+      BusLK()
+    ]
+  },
+
+  // 4. Colombo ↔ Ampara
+  {
+    from: "Colombo",
+    to: "Ampara",
+    websites: [
+      Magiya(),
+      Nuwantha(),
+      BusLK()
+    ]
+  },
+
+  // 5. Katunayake ↔ Badulla
+  {
+    from: "Katunayake",
+    to: "Badulla",
+    websites: [
+      Nuwantha()
+    ]
+  },
+
+  // 6. Colombo ↔ Badulla
+  {
+    from: "Colombo",
+    to: "Badulla",
+    websites: [
+      Magiya(),
+      Superline(),
+      Nuwantha(),
+      WayToGo(),
+      BusLK()
+    ]
+  },
+
+  // 7. Colombo ↔ Meegahakiula
+  {
+    from: "Colombo",
+    to: "Meegahakiula",
+    websites: [
+      Nuwantha()
+    ]
+  },
+
+  // 8. Colombo ↔ Mahiyanganaya
+  {
+    from: "Colombo",
+    to: "Mahiyanganaya",
+    websites: [
+      Magiya(),
+      Nuwantha()
+    ]
+  },
+
+  // 9. Panadura ↔ Kandy
+  {
+    from: "Panadura",
+    to: "Kandy",
+    websites: [
+      Magiya()
+    ]
+  },
+
+  // 10. Colombo ↔ Nintavur
+  {
+    from: "Colombo",
+    to: "Nintavur",
+    websites: [
+      Magiya()
+    ]
+  },
+
+  // 11. Colombo ↔ Kalmunai
+  {
+    from: "Colombo",
+    to: "Kalmunai",
+    websites: [
+      Magiya(),
+      Superline(),
+      BusSeat(),
+      BusLK()
+    ]
+  },
+
+  // 12. Colombo ↔ Sammanthurai
+  {
+    from: "Colombo",
+    to: "Sammanthurai",
+    websites: [
+      Magiya()
+    ]
+  },
+
+  // 13. Makumbura ↔ Badulla
+  {
+    from: "Makumbura",
+    to: "Badulla",
+    websites: [
+      Magiya(),
+      WayToGo()
+    ]
+  },
+
+  // 14. Colombo ↔ Passara
+  {
+    from: "Colombo",
+    to: "Passara",
+    websites: [
+      Magiya(),
+      Superline(),
+      BusLK()
+    ]
+  },
+
+  // 15. Colombo ↔ Panama
+  {
+    from: "Colombo",
+    to: "Panama",
+    websites: [
+      Magiya()
+    ]
+  },
+
+  // 16. Colombo ↔ Vavuniya
+  {
+    from: "Colombo",
+    to: "Vavuniya",
+    websites: [
+      Magiya(),
+      RathnaTravels(),
+      HelloBooking(),
+      BusLK(),
+      BusSeat()
+    ]
+  },
+
+  // 17. Colombo ↔ Rathnapura
+  {
+    from: "Colombo",
+    to: "Rathnapura",
+    websites: [
+      HelloBooking()
+    ]
+  },
+
+  // 18. Colombo ↔ Anuradhapura
+  {
+    from: "Colombo",
+    to: "Anuradhapura",
+    websites: [
+      Magiya(),
+      BookMyBus(),
+      HelloBooking(),
+      BusLK(),
+      BusSeat()
+    ]
+  },
+
+  // 19. Colombo ↔ Akkaraipattu
+  {
+    from: "Colombo",
+    to: "Akkaraipattu",
+    websites: [
+      Magiya(),
+      Superline(),
+      BusLK(),
+      BusSeat()
+    ]
+  },
+
+  // 20. Raddolugama ↔ Maharagama
+  {
+    from: "Raddolugama",
+    to: "Maharagama",
+    websites: [],
+    phoneBuses: [
+      {
+        name: "Euro Express",
+        departureTimes: {
+          Raddolugama: ["06:15 AM", "10:15 AM"],
+          Maharagama: ["07:50 AM", "04:30 PM"]
+        },
+        phoneNumbers: ["0703301020"],
+        verified: false
+      }
+    ]
+  },
+
+  // 21. Diyathalawa ↔ Jaffna
+  {
+    from: "Diyathalawa",
+    to: "Jaffna",
+    websites: [],
+    phoneBuses: [
+      {
+        name: "Charitha Travels",
+        departureTimes: {
+          Diyathalawa: ["08:00 PM"],
+          Jaffna: ["05:45 PM"]
+        },
+        phoneNumbers: [
+          "0777778106",
+          "0776121499",
+          "0772133201",
+          "0775559510"
+        ],
+        verified: false
+      },
+      {
+        name: "Rohana Powerline",
+        departureTimes: {
+          Diyathalawa: ["05:30 PM"],
+          Jaffna: ["06:45 PM"]
+        },
+        phoneNumbers: [
+          "0778004812",
+          "0775354564",
+          "0718507212"
+        ],
+        verified: false
+      }
+    ]
+  },
+
+  // 22. Deniyaya ↔ Colombo
+  {
+    from: "Deniyaya",
+    to: "Colombo",
+    websites: [],
+    phoneBuses: [
+      {
+        name: "Ranyana Express",
+        departureTimes: {
+          Deniyaya: ["08:20 AM"],
+          Colombo: ["05:20 PM"]
+        },
+        phoneNumbers: [
+          "0762096910",
+          "0702086910"
+        ],
+        verified: false
+      }
+    ]
+  },
+
+  // 23. Colombo ↔ Embilipitiya
+  {
+    from: "Colombo",
+    to: "Embilipitiya",
+    websites: [
+      BusLK()
+    ],
+    phoneBuses: [
+      {
+        name: "PRM Express",
+        departureTimes: {
+          Colombo: [
+            "10:45 AM",
+            "06:45 AM",
+            "12:45 PM"
+          ],
+          Embilipitiya: [
+            "04:00 AM",
+            "04:00 PM",
+            "05:50 AM"
+          ]
+        },
+        phoneNumbers: [
+          "0764253700",
+          "0777143700",
+          "0779153700"
+        ],
+        verified: false
+      }
+    ]
+  },
+
+  // 24. Negombo ↔ Embilipitiya
+  {
+    from: "Negombo",
+    to: "Embilipitiya",
+    websites: [],
+    phoneBuses: [
+      {
+        name: "SLTB AC Bus",
+        departureTimes: {
+          Negombo: ["02:00 PM"],
+          Embilipitiya: ["08:45 AM"]
+        },
+        phoneNumbers: [
+          "0711970888",
+          "0719135630"
+        ],
+        verified: false
+      }
+    ]
+  },
+
+  // 25. Tangalle ↔ Jaffna
+  {
+    from: "Tangalle",
+    to: "Jaffna",
+    websites: [],
+    phoneBuses: [
+      {
+        name: "Samarasinhe Jet Liner",
+        departureTimes: {
+          Tangalle: ["05:10 PM"],
+          Jaffna: ["06:30 PM"]
+        },
+        phoneNumbers: ["0713080001"],
+        verified: false
+      }
+    ]
+  },
+
+  // 26. Tangalle ↔ Mulativu
+  {
+    from: "Tangalle",
+    to: "Mulativu",
+    websites: [],
+    phoneBuses: [
+      {
+        name: "Saman Full Night Express",
+        departureTimes: {
+          Tangalle: ["07:10 PM"],
+          Mulativu: ["07:00 PM"]
+        },
+        phoneNumbers: [
+          "0773961613",
+          "0713400430"
+        ],
+        verified: false
+      }
+    ]
+  },
+
+  // 27. Colombo ↔ Nuwara Eliya
+  {
+    from: "Colombo",
+    to: "Nuwara Eliya",
+    websites: [
+      Magiya(),
+      RADBookings(),
+      BusLK()
+    ]
+  },
+
+  // 28. Colombo ↔ Welimada
+  {
+    from: "Colombo",
+    to: "Welimada",
+    websites: [
+      Magiya(),
+      RADBookings(),
+      WayToGo()
+    ]
+  },
+
+  // 29. Colombo ↔ Mannar
+  {
+    from: "Colombo",
+    to: "Mannar",
+    websites: [
+      Magiya(),
+      RathnaTravels(),
+      BookMyBus(),
+      BusLK()
+    ]
+  },
+
+  // 30. Kadawatha ↔ Trincomalee
+  {
+    from: "Kadawatha",
+    to: "Trincomalee",
+    websites: [
+      BookMyBus()
+    ]
+  },
+
+  // 31. Matara ↔ Trincomalee
+  {
+    from: "Matara",
+    to: "Trincomalee",
+    websites: [
+      BookMyBus()
+    ]
+  },
+
+  // 32. Colombo ↔ Mulativu
+  {
+    from: "Colombo",
+    to: "Mulativu",
+    websites: [
+      RathnaTravels(),
+      BookMyBus()
+    ]
+  },
+
+  // 33. Colombo ↔ Batticaloa
+  {
+    from: "Colombo",
+    to: "Batticaloa",
+    websites: [
+      Magiya(),
+      BookMyBus(),
+      BusLK(),
+      BusSeat()
+    ]
+  },
+
+  // 34. Jaffna ↔ Trincomalee
+  {
+    from: "Jaffna",
+    to: "Trincomalee",
+    websites: [
+      BookMyBus()
+    ]
+  },
+
+  // 35. Colombo ↔ Kataragama
+  {
+    from: "Colombo",
+    to: "Kataragama",
+    websites: [
+      Magiya(),
+      WayToGo(),
+      BusLK()
+    ]
+  },
+
+  // 36. Kandy ↔ Kalmunai
+  {
+    from: "Kandy",
+    to: "Kalmunai",
+    websites: [
+      Magiya()
+    ]
+  },
+
+  // 37. Kandy ↔ Anuradhapura
+  {
+    from: "Kandy",
+    to: "Anuradhapura",
+    websites: [
+      Magiya()
+    ]
+  },
+
+  // 38. Colombo ↔ Hambantota
+  {
+    from: "Colombo",
+    to: "Hambantota",
+    websites: [
+      Magiya()
+    ]
+  },
+
+  // 39. Colombo ↔ Monaragala
+  {
+    from: "Colombo",
+    to: "Monaragala",
+    websites: [
+      Magiya(),
+      BusLK()
+    ]
+  },
+
+  // 40. Colombo ↔ Bibila
+  {
+    from: "Colombo",
+    to: "Bibila",
+    websites: [
+      Magiya(),
+      BusLK()
+    ]
+  },
+
+  // 41. Colombo ↔ Matale
+  {
+    from: "Colombo",
+    to: "Matale",
+    websites: [
+      Magiya()
+    ]
+  },
+
+  // 42. Galle ↔ Negombo
+  {
+    from: "Galle",
+    to: "Negombo",
+    websites: [
+      Magiya()
+    ]
+  },
+
+  // 43. Negombo ↔ Aluthgama
+  {
+    from: "Negombo",
+    to: "Aluthgama",
+    websites: [
+      Magiya()
+    ]
+  },
+
+  // 44. Colombo ↔ Janakapura
+  {
+    from: "Colombo",
+    to: "Janakapura",
+    websites: [
+      Magiya()
+    ]
+  },
+
+  // 45. Colombo ↔ Matara
+  {
+    from: "Colombo",
+    to: "Matara",
+    websites: [
+      Magiya()
+    ]
+  },
+
+  // 46. Kandy ↔ Jaffna
+  // SLTB ONLY
+  {
+    from: "Kandy",
+    to: "Jaffna",
+    websites: [
+      SLTB()
+    ],
+    phoneBuses: [],
+    sltbOnly: true
+  },
+
+  // 47. Monaragala ↔ Jaffna
+  // SLTB ONLY
+  {
+    from: "Monaragala",
+    to: "Jaffna",
+    websites: [
+      SLTB()
+    ],
+    phoneBuses: [],
+    sltbOnly: true
+  },
+
+  // 48. Jaffna ↔ Akkaraipattu
+  {
+    from: "Jaffna",
+    to: "Akkaraipattu",
+    websites: [
+      BusLK()
+    ]
+  },
+
+  // 49. Jaffna ↔ Batticaloa
+  {
+    from: "Jaffna",
+    to: "Batticaloa",
+    websites: [
+      BusLK()
+    ]
+  },
+
+  // 50. Jaffna ↔ Kalmunai
+  {
+    from: "Jaffna",
+    to: "Kalmunai",
+    websites: [
+      BusLK()
+    ]
+  },
+
+  // 51. Colombo ↔ Polonnaruwa
+  {
+    from: "Colombo",
+    to: "Polonnaruwa",
+    websites: [
+      BusSeat()
+    ]
+  },
+
+  // 52. Jaffna ↔ Nuwara Eliya
+  {
+    from: "Jaffna",
+    to: "Nuwara Eliya",
+    websites: [],
+    phoneBuses: [
+      {
+        name: "Danidi Express",
+        departureTimes: {
+          Jaffna: ["05:10 PM"],
+          "Nuwara Eliya": ["03:40 PM"]
+        },
+        phoneNumbers: ["0716803752"],
+        verified: false
+      }
+    ]
+  },
+
+  // 53. Jaffna ↔ Badulla
+  // UPDATED: SLTB eSeat + Dilmi Express
+  {
+    from: "Jaffna",
+    to: "Badulla",
+    websites: [
+      SLTB()
+    ],
+    phoneBuses: [
+      {
+        name: "Dilmi Express",
+        departureTimes: {
+          Jaffna: ["08:30 PM"],
+          Badulla: ["09:30 PM"]
+        },
+        phoneNumbers: [
+          "0722182377",
+          "0767187377"
+        ],
+        verified: false
+      }
+    ]
+  }
+];
+
+/*
+  WEBSITE CLEANUP
+
+  1. Remove duplicate website entries
+  2. Keep Magiya.lk first
+  3. Add SLTB eSeat to online routes
+  4. Preserve SLTB-only routes
+  5. Preserve phone booking details
+*/
+
+// Clean websites
+busRoutes.forEach(route => {
+
+  if (!Array.isArray(route.websites)) {
+    route.websites = [];
+  }
+
+  if (!Array.isArray(route.phoneBuses)) {
+    route.phoneBuses = [];
+  }
+
+  // Remove duplicate websites
+  const seenWebsites = new Set();
+
+  route.websites = route.websites.filter(site => {
+    const key = site.name.trim().toLowerCase();
+
+    if (seenWebsites.has(key)) {
+      return false;
+    }
+
+    seenWebsites.add(key);
+    return true;
+  });
+
+  // SLTB-only routes
+  if (route.sltbOnly === true) {
+    route.websites = [SLTB()];
+    route.phoneBuses = [];
+    return;
+  }
+
+  // Magiya.lk first
+  route.websites.sort((a, b) => {
+    const aIsMagiya =
+      a.name.toLowerCase() === "magiya.lk";
+
+    const bIsMagiya =
+      b.name.toLowerCase() === "magiya.lk";
+
+    if (aIsMagiya && !bIsMagiya) return -1;
+    if (!aIsMagiya && bIsMagiya) return 1;
+
+    return 0;
+  });
+
+  // Add SLTB eSeat to website routes
+  const hasSLTB = route.websites.some(
+    site => site.name === "SLTB eSeat"
+  );
+
+  if (route.websites.length > 0 && !hasSLTB) {
+    route.websites.push(SLTB());
+  }
+});
+
+// Check duplicate route pairs
+const routeKeys = new Set();
+
+busRoutes.forEach(route => {
+  const key = [
+    route.from.trim().toLowerCase(),
+    route.to.trim().toLowerCase()
+  ].sort().join("|");
+
+  if (routeKeys.has(key)) {
+    console.warn(
+      "Duplicate route found:",
+      route.from,
+      route.to
+    );
+  } else {
+    routeKeys.add(key);
+  }
+});
+
+console.log(
+  "BusFinder LK loaded:",
+  busRoutes.length,
+  "route pairs"
+);
+  </script>
+
+  <script>
+
     // CITY LIST
 
     const cities = [
@@ -622,6 +1649,7 @@
       "Puththalam",
       "Chilaw",
       "Polonnaruwa"
+
     ];
 
     // DATE
@@ -657,6 +1685,7 @@
     // CITY AUTOCOMPLETE
 
     function setupCityAutocomplete(inputId, suggestionsId) {
+
       const input = document.getElementById(inputId);
       const suggestions = document.getElementById(suggestionsId);
 
@@ -666,7 +1695,9 @@
       }
 
       input.addEventListener("input", function() {
+
         const query = input.value.trim().toLowerCase();
+
         suggestions.innerHTML = "";
 
         if (query === "") {
@@ -684,6 +1715,7 @@
         }
 
         matches.forEach(city => {
+
           const option = document.createElement("button");
 
           option.type = "button";
@@ -697,6 +1729,7 @@
           });
 
           suggestions.appendChild(option);
+
         });
 
         suggestions.style.display = "block";
@@ -721,6 +1754,7 @@
     // SWAP LOCATIONS
 
     function swapLocations() {
+
       const fromInput = document.getElementById("from");
       const toInput = document.getElementById("to");
 
@@ -731,12 +1765,14 @@
 
       document.getElementById("fromSuggestions").style.display = "none";
       document.getElementById("toSuggestions").style.display = "none";
+
       document.getElementById("result").innerHTML = "";
     }
 
     // SHOW ERROR OR INFORMATION MESSAGE
 
     function showMessage(container, message, type) {
+
       const box = document.createElement("div");
 
       box.className =
@@ -745,12 +1781,14 @@
           : "info-message";
 
       box.textContent = message;
+
       container.appendChild(box);
     }
 
     // CLEAR SEARCH
 
     function clearSearch() {
+
       document.getElementById("from").value = "";
       document.getElementById("to").value = "";
       document.getElementById("date").value = "";
@@ -760,53 +1798,15 @@
       document.getElementById("toSuggestions").style.display = "none";
     }
 
-    // FEATURED ROUTES
-
-    function displayFeaturedRoutes() {
-      const container = document.getElementById("popularRoutes");
-      container.innerHTML = "";
-
-      const featuredRoutes = busRoutes.slice(0, 4);
-
-      featuredRoutes.forEach(route => {
-        const card = document.createElement("div");
-        card.className = "popular-card";
-
-        const title = document.createElement("h3");
-        title.textContent = route.from + " → " + route.to;
-
-        const button = document.createElement("button");
-        button.textContent = "Select Route";
-
-        button.addEventListener("click", function() {
-          selectFeaturedRoute(route.from, route.to);
-        });
-
-        card.appendChild(title);
-        card.appendChild(button);
-        container.appendChild(card);
-      });
-    }
-
-    function selectFeaturedRoute(from, to) {
-      document.getElementById("from").value = from;
-      document.getElementById("to").value = to;
-      document.getElementById("result").innerHTML = "";
-
-      document.getElementById("search").scrollIntoView({
-        behavior: "smooth"
-      });
-    }
-
-    displayFeaturedRoutes();
-
-    // DISPLAY ALL UNIQUE BOOKING WEBSITES FROM EVERY ROUTE
+    // SHOW ALL BOOKING WEBSITES USED IN ROUTE DATA
 
     function displayAllBookingPlatforms() {
+
       const container = document.getElementById("allBookingPlatforms");
       container.innerHTML = "";
 
-      const platforms = [
+      // General platforms shown even if not assigned to a route yet.
+      const defaultPlatforms = [
         { name: "Magiya.lk", url: "https://magiya.lk" },
         { name: "Bus.lk", url: "https://bus.lk" },
         { name: "BusSeat.lk", url: "https://busseat.lk" },
@@ -815,14 +1815,17 @@
         { name: "SLTB eSeat", url: "https://sltb.eseat.lk" }
       ];
 
-      if (typeof busRoutes !== "undefined" && Array.isArray(busRoutes)) {
+      const allPlatforms = [...defaultPlatforms];
+
+      // Collect every website used by every route.
+      if (Array.isArray(busRoutes)) {
         busRoutes.forEach(route => {
-          if (route && Array.isArray(route.websites)) {
+          if (Array.isArray(route.websites)) {
             route.websites.forEach(website => {
               if (website && website.name && website.url) {
-                platforms.push({
-                  name: website.name,
-                  url: website.url
+                allPlatforms.push({
+                  name: website.name.trim(),
+                  url: website.url.trim()
                 });
               }
             });
@@ -830,12 +1833,13 @@
         });
       }
 
+      // Remove duplicate providers by name (not URL), so one provider
+      // appears only once even when it has route-specific URLs.
       const uniquePlatforms = [];
       const seenNames = new Set();
 
-      platforms.forEach(website => {
-        const key = website.name.trim().toLowerCase();
-
+      allPlatforms.forEach(website => {
+        const key = website.name.toLowerCase();
         if (key && website.url && !seenNames.has(key)) {
           seenNames.add(key);
           uniquePlatforms.push(website);
@@ -863,6 +1867,50 @@
       });
     }
 
+    // FEATURED ROUTES
+
+    function displayFeaturedRoutes() {
+
+      const container = document.getElementById("popularRoutes");
+
+      container.innerHTML = "";
+
+      const featuredRoutes = busRoutes.slice(0, 4);
+
+      featuredRoutes.forEach(route => {
+
+        const card = document.createElement("div");
+        card.className = "popular-card";
+
+        const title = document.createElement("h3");
+        title.textContent = route.from + " → " + route.to;
+
+        const button = document.createElement("button");
+        button.textContent = "Select Route";
+
+        button.addEventListener("click", function() {
+          selectFeaturedRoute(route.from, route.to);
+        });
+
+        card.appendChild(title);
+        card.appendChild(button);
+        container.appendChild(card);
+      });
+    }
+
+    function selectFeaturedRoute(from, to) {
+
+      document.getElementById("from").value = from;
+      document.getElementById("to").value = to;
+
+      document.getElementById("result").innerHTML = "";
+
+      document.getElementById("search").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    displayFeaturedRoutes();
     displayAllBookingPlatforms();
 
     // SEARCH SUMMARY
@@ -875,6 +1923,7 @@
       websiteCount,
       phoneBusCount
     ) {
+
       const summary = document.createElement("div");
       summary.className = "search-summary";
 
@@ -915,6 +1964,7 @@
     // BOOKING WEBSITE NOTICE
 
     function showBookingNotice(container) {
+
       const notice = document.createElement("div");
       notice.className = "booking-notice";
 
@@ -929,6 +1979,7 @@
     // PHONE BOOKING NOTICE
 
     function showPhoneNotice(container) {
+
       const notice = document.createElement("div");
       notice.className = "booking-notice";
 
@@ -944,6 +1995,7 @@
     // AUTO SCROLL
 
     function scrollToResults() {
+
       document.getElementById("result").scrollIntoView({
         behavior: "smooth",
         block: "start"
@@ -953,6 +2005,7 @@
     // FORMAT PHONE NUMBER FOR DISPLAY
 
     function formatPhoneNumber(number) {
+
       const cleaned = String(number).replace(/\D/g, "");
 
       if (cleaned.length === 10) {
@@ -966,54 +2019,49 @@
       return String(number);
     }
 
-    // BUILD BOOKING URL WITH SEARCH DETAILS
+    // BUILD PROVIDER-SPECIFIC BOOKING URL
 
     function buildBookingUrl(website, from, to, date) {
 
-      // MAGIYA.LK - COLOMBO TO JAFFNA
-      // Colombo pickup point: Pettah Bus Stand
-      // These IDs are taken from the working Magiya URL provided.
+      try {
+        const websiteUrl = new URL(website.url);
+        const isMagiya = websiteUrl.hostname.toLowerCase().includes("magiya.lk");
 
-      const isMagiya =
-        website.url &&
-        website.url.toLowerCase().includes("magiya.lk");
-
-      if (isMagiya) {
-
-        if (from === "Colombo" && to === "Jaffna") {
-
-          const magiyaUrl = new URL(
-            "https://www.magiya.lk/journeys/search"
-          );
-
-          magiyaUrl.searchParams.set("pickup_id", "1863");
-          magiyaUrl.searchParams.set("destination_id", "650");
-          magiyaUrl.searchParams.set("date_of_journey", date);
-          magiyaUrl.searchParams.set("from_city_name", "Pettah Bus Stand");
-          magiyaUrl.searchParams.set("to_city_name", "Jaffna");
-          magiyaUrl.searchParams.set("pickup_id_proximity", "5");
-          magiyaUrl.searchParams.set("destination_id_proximity", "5");
-          magiyaUrl.searchParams.set("dep_time_order", "0");
-          magiyaUrl.searchParams.set("operator_filter", "0");
-
-          return magiyaUrl.toString();
+        // Other booking websites keep their original URLs.
+        if (!isMagiya) {
+          return website.url;
         }
 
-        // Other Magiya routes are not mapped yet.
-        // Do not send unsupported or guessed parameters.
+        // Verified Magiya route: Pettah Bus Stand (Colombo) to Jaffna.
+        if (from === "Colombo" && to === "Jaffna") {
+          const bookingUrl = new URL("https://www.magiya.lk/journeys/search");
+
+          bookingUrl.searchParams.set("pickup_id", "1863");
+          bookingUrl.searchParams.set("destination_id", "650");
+          bookingUrl.searchParams.set("date_of_journey", date);
+          bookingUrl.searchParams.set("from_city_name", "Pettah Bus Stand");
+          bookingUrl.searchParams.set("to_city_name", "Jaffna");
+          bookingUrl.searchParams.set("pickup_id_proximity", "5");
+          bookingUrl.searchParams.set("destination_id_proximity", "5");
+          bookingUrl.searchParams.set("dep_time_order", "0");
+          bookingUrl.searchParams.set("operator_filter", "0");
+
+          return bookingUrl.toString();
+        }
+
+        // Do not guess stop IDs for other routes.
+        return website.url;
+
+      } catch (error) {
+        console.error("Could not build booking URL:", error);
         return website.url;
       }
-
-      // OTHER BOOKING WEBSITES
-      // Keep their original URLs until their actual
-      // search URL formats are confirmed.
-
-      return website.url;
     }
 
     // DISPLAY BOOKING WEBSITES
 
     function displayBookingWebsites(container, websites, from, to, date) {
+
       if (websites.length === 0) {
         return;
       }
@@ -1023,9 +2071,11 @@
       heading.textContent = "🌐 Booking Websites";
 
       container.appendChild(heading);
+
       showBookingNotice(container);
 
       websites.forEach(website => {
+
         const card = document.createElement("div");
         card.className = "result-card";
 
@@ -1033,31 +2083,20 @@
         name.textContent = website.name;
 
         const status = document.createElement("p");
-        status.textContent = "Route information: " + website.status;
+        status.textContent =
+          "Route information: " + website.status;
 
         const note = document.createElement("p");
-
-        if (
-          website.url &&
-          website.url.toLowerCase().includes("magiya.lk") &&
-          from === "Colombo" &&
-          to === "Jaffna"
-        ) {
-          note.textContent =
-            "Colombo pickup: Pettah Bus Stand. " +
-            "Your selected travel date and destination will be pre-filled on Magiya.lk.";
-
-        } else {
-          note.textContent =
-            "Your selected route and travel date will be sent to the booking website if supported.";
-        }
+        note.textContent =
+          "Check schedules and seat availability " +
+          "on the booking website.";
 
         const link = document.createElement("a");
         link.href = buildBookingUrl(website, from, to, date);
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.className = "website-link";
-        link.textContent = "Continue Booking";
+        link.textContent = "Visit Booking Website";
 
         card.appendChild(name);
         card.appendChild(status);
@@ -1065,6 +2104,7 @@
         card.appendChild(link);
 
         if (website.source) {
+
           const source = document.createElement("p");
           const sourceLink = document.createElement("a");
 
@@ -1079,8 +2119,12 @@
         }
 
         if (website.lastChecked) {
+
           const checked = document.createElement("p");
-          checked.textContent = "Last checked: " + website.lastChecked;
+
+          checked.textContent =
+            "Last checked: " + website.lastChecked;
+
           card.appendChild(checked);
         }
 
@@ -1090,7 +2134,12 @@
 
     // DISPLAY PHONE BOOKING BUSES
 
-    function displayPhoneBuses(container, phoneBuses, departureCity) {
+    function displayPhoneBuses(
+      container,
+      phoneBuses,
+      departureCity
+    ) {
+
       if (phoneBuses.length === 0) {
         return;
       }
@@ -1100,45 +2149,64 @@
       heading.textContent = "📞 Phone Booking Buses";
 
       container.appendChild(heading);
+
       showPhoneNotice(container);
 
       phoneBuses.forEach(bus => {
+
         const card = document.createElement("div");
         card.className = "phone-bus-card";
 
+        // BUS NAME
+
         const name = document.createElement("h4");
         name.textContent = "🚌 " + bus.name;
+
         card.appendChild(name);
+
+        // DEPARTURE CITY
 
         const departureLabel = document.createElement("p");
         departureLabel.className = "bus-detail";
-        departureLabel.textContent = "Departure from: " + departureCity;
+
+        departureLabel.textContent =
+          "Departure from: " + departureCity;
+
         card.appendChild(departureLabel);
 
+        // GET CORRECT DEPARTURE TIMES
+        // DEPENDS ON SEARCH DIRECTION
+
         const departureTimes =
-          bus.departureTimes && bus.departureTimes[departureCity]
+          bus.departureTimes &&
+          bus.departureTimes[departureCity]
             ? bus.departureTimes[departureCity]
             : [];
 
         const timeTitle = document.createElement("p");
         timeTitle.className = "bus-detail-title";
         timeTitle.textContent = "⏰ Departure Times:";
+
         card.appendChild(timeTitle);
 
         if (departureTimes.length > 0) {
+
           const timeContainer = document.createElement("div");
           timeContainer.className = "departure-times";
 
           departureTimes.forEach(time => {
+
             const timeBadge = document.createElement("span");
             timeBadge.className = "time-badge";
             timeBadge.textContent = time;
+
             timeContainer.appendChild(timeBadge);
           });
 
           card.appendChild(timeContainer);
 
         } else {
+
           const noTime = document.createElement("p");
           noTime.className = "bus-detail";
           noTime.textContent =
@@ -1147,9 +2215,12 @@
           card.appendChild(noTime);
         }
 
+        // CONTACT NUMBERS
+
         const phoneTitle = document.createElement("p");
         phoneTitle.className = "bus-detail-title";
         phoneTitle.textContent = "📱 Contact Numbers:";
+
         card.appendChild(phoneTitle);
 
         const phoneContainer = document.createElement("div");
@@ -1160,16 +2231,23 @@
           : [];
 
         numbers.forEach(number => {
-          const cleanedNumber = String(number).replace(/[^\d+]/g, "");
+
+          const cleanedNumber =
+            String(number).replace(/[^\d+]/g, "");
 
           if (!cleanedNumber) {
             return;
           }
 
           const phoneLink = document.createElement("a");
+
+          // OPEN PHONE DIALER
           phoneLink.href = "tel:" + cleanedNumber;
+
           phoneLink.className = "phone-number-link";
-          phoneLink.textContent = "📞 " + formatPhoneNumber(number);
+
+          phoneLink.textContent =
+            "📞 " + formatPhoneNumber(number);
 
           phoneLink.setAttribute(
             "aria-label",
@@ -1181,13 +2259,17 @@
 
         card.appendChild(phoneContainer);
 
+        // PHONE NOTICE
+
         const note = document.createElement("p");
         note.className = "phone-note";
+
         note.textContent =
           "Tap a phone number to open your phone dialer. " +
           "You can choose whether to make the call.";
 
         card.appendChild(note);
+
         container.appendChild(card);
       });
     }
@@ -1195,6 +2277,7 @@
     // MAIN SEARCH FUNCTION
 
     function searchBus() {
+
       const fromInput = document
         .getElementById("from")
         .value
@@ -1207,12 +2290,17 @@
 
       const from = getValidCity("from");
       const to = getValidCity("to");
+
       const date = dateInput.value;
 
       const result = document.getElementById("result");
+
       result.innerHTML = "";
 
+      // CHECK EMPTY FIELDS
+
       if (!fromInput || !toInput || !date) {
+
         showMessage(
           result,
           "Please select departure, destination and travel date.",
@@ -1223,7 +2311,10 @@
         return;
       }
 
+      // CHECK VALID CITIES
+
       if (!from || !to) {
+
         showMessage(
           result,
           "Please select a valid city from the suggestions.",
@@ -1234,7 +2325,10 @@
         return;
       }
 
+      // CHECK SAME LOCATIONS
+
       if (from === to) {
+
         showMessage(
           result,
           "Departure and destination cannot be the same.",
@@ -1245,7 +2339,10 @@
         return;
       }
 
+      // CHECK PAST DATE
+
       if (date < getToday()) {
+
         showMessage(
           result,
           "Please select today or a future date.",
@@ -1256,10 +2353,14 @@
         return;
       }
 
+      // FIND ROUTE IN BOTH DIRECTIONS
+
       const route = busRoutes.find(bus =>
         (bus.from === from && bus.to === to) ||
         (bus.from === to && bus.to === from)
       );
+
+      // GET WEBSITES AND PHONE BUSES
 
       const websites =
         route && Array.isArray(route.websites)
@@ -1271,6 +2372,8 @@
           ? route.phoneBuses
           : [];
 
+      // DISPLAY SEARCH SUMMARY
+
       showSearchSummary(
         result,
         from,
@@ -1280,7 +2383,10 @@
         phoneBuses.length
       );
 
+      // NO RESULTS FOUND
+
       if (websites.length === 0 && phoneBuses.length === 0) {
+
         const message = document.createElement("div");
         message.className = "no-routes-message";
 
@@ -1290,21 +2396,30 @@
           "Please try another route.";
 
         result.appendChild(message);
+
         scrollToResults();
         return;
       }
 
-      // PASS SEARCH VALUES TO BOOKING WEBSITE LINKS
+      // DISPLAY WEBSITES IF AVAILABLE
 
       displayBookingWebsites(result, websites, from, to, date);
 
+      // DISPLAY PHONE BUSES IF AVAILABLE
+
       displayPhoneBuses(result, phoneBuses, from);
+
+      // SCROLL TO RESULTS
 
       scrollToResults();
     }
+
   </script>
 
+  <!-- ABOUT -->
+
   <section class="about-section" id="about">
+
     <h2>About BusFinder LK</h2>
 
     <p>
@@ -1324,7 +2439,10 @@
       Bookings and seat availability are handled
       by external booking platforms and bus operators.
     </p>
+
   </section>
+
+  <!-- FOOTER -->
 
   <footer>
     <p>© 2026 BusFinder LK. All rights reserved.</p>
