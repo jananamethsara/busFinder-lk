@@ -768,75 +768,8 @@
       Explore bus booking platforms in Sri Lanka.
     </p>
 
-    <div class="platform-grid">
-
-      <div class="platform-card">
-        <h3>Magiya.lk</h3>
-        <a
-          href="https://magiya.lk"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit Website
-        </a>
-      </div>
-
-      <div class="platform-card">
-        <h3>Bus.lk</h3>
-        <a
-          href="https://bus.lk"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit Website
-        </a>
-      </div>
-
-      <div class="platform-card">
-        <h3>BusSeat.lk</h3>
-        <a
-          href="https://busseat.lk"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit Website
-        </a>
-      </div>
-
-      <div class="platform-card">
-        <h3>Superline.lk</h3>
-        <a
-          href="https://www.superline.lk/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit Website
-        </a>
-      </div>
-
-      <div class="platform-card">
-        <h3>Nuwantha Enterprises</h3>
-        <a
-          href="https://nuwanthaenterprises.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit Website
-        </a>
-      </div>
-
-      <div class="platform-card">
-        <h3>SLTB eSeat</h3>
-        <a
-          href="https://sltb.eseat.lk"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit Website
-        </a>
-      </div>
-
-    </div>
+    <!-- All unique websites are loaded automatically from routes.js -->
+    <div class="platform-grid" id="allBookingPlatforms"></div>
   </section>
 
   <!-- LOAD BUS ROUTES DATA -->
@@ -1087,6 +1020,75 @@
     }
 
     displayFeaturedRoutes();
+
+    // DISPLAY ALL UNIQUE BOOKING WEBSITES FROM EVERY ROUTE
+    function displayAllBookingPlatforms() {
+
+      const container = document.getElementById("allBookingPlatforms");
+      container.innerHTML = "";
+
+      // Keep these general platforms visible even if they are not assigned
+      // to a specific route in routes.js.
+      const platforms = [
+        { name: "Magiya.lk", url: "https://magiya.lk" },
+        { name: "Bus.lk", url: "https://bus.lk" },
+        { name: "BusSeat.lk", url: "https://busseat.lk" },
+        { name: "Superline.lk", url: "https://www.superline.lk/" },
+        { name: "Nuwantha Enterprises", url: "https://nuwanthaenterprises.com" },
+        { name: "SLTB eSeat", url: "https://sltb.eseat.lk" }
+      ];
+
+      // Add every website listed in the route data.
+      if (typeof busRoutes !== "undefined" && Array.isArray(busRoutes)) {
+        busRoutes.forEach(route => {
+          if (route && Array.isArray(route.websites)) {
+            route.websites.forEach(website => {
+              if (website && website.name && website.url) {
+                platforms.push({
+                  name: website.name,
+                  url: website.url
+                });
+              }
+            });
+          }
+        });
+      }
+
+      // Remove duplicates by website name (case-insensitive).
+      const uniquePlatforms = [];
+      const seenNames = new Set();
+
+      platforms.forEach(website => {
+        const key = website.name.trim().toLowerCase();
+        if (key && website.url && !seenNames.has(key)) {
+          seenNames.add(key);
+          uniquePlatforms.push(website);
+        }
+      });
+
+      uniquePlatforms.sort((a, b) => a.name.localeCompare(b.name));
+
+      // Create a card for each unique website.
+      uniquePlatforms.forEach(website => {
+        const card = document.createElement("div");
+        card.className = "platform-card";
+
+        const title = document.createElement("h3");
+        title.textContent = website.name;
+
+        const link = document.createElement("a");
+        link.href = website.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Visit Website";
+
+        card.appendChild(title);
+        card.appendChild(link);
+        container.appendChild(card);
+      });
+    }
+
+    displayAllBookingPlatforms();
 
     // SEARCH SUMMARY
 
