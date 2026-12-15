@@ -1,26 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
   <meta name="google-site-verification" content="Pt8rGmiYwJlbAkQ9Vo9DFEYo0d7Wk0ofWBgbAN2iBiw" />
-  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>BusFinder LK</title>
 
   <style>
-    /* GENERAL */
+    * { box-sizing: border-box; }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -36,15 +26,8 @@
       text-align: center;
     }
 
-    header h1 {
-      font-size: 32px;
-      margin-bottom: 10px;
-    }
-
-    header p {
-      color: #d5eaf2;
-      font-size: 16px;
-    }
+    header h1 { font-size: 32px; margin-bottom: 10px; }
+    header p { color: #d5eaf2; font-size: 16px; }
 
     .container {
       background: white;
@@ -56,10 +39,7 @@
       position: relative;
     }
 
-    h2 {
-      margin-top: 0;
-      color: #123b5d;
-    }
+    h2 { margin-top: 0; color: #123b5d; }
 
     label {
       display: block;
@@ -69,8 +49,7 @@
       font-size: 14px;
     }
 
-    input,
-    button {
+    input, button {
       width: 100%;
       padding: 14px;
       border-radius: 9px;
@@ -99,22 +78,14 @@
       transition: background 0.2s;
     }
 
-    button:hover {
-      background: #065d4b;
-    }
+    button:hover { background: #065d4b; }
 
-    button:focus-visible,
-    a:focus-visible {
+    button:focus-visible, a:focus-visible {
       outline: 3px solid #123b5d;
       outline-offset: 3px;
     }
 
-    /* NAVIGATION */
-
-    .navbar {
-      background: #123b5d;
-      padding: 16px 20px;
-    }
+    .navbar { background: #123b5d; padding: 16px 20px; }
 
     .nav-container {
       max-width: 1100px;
@@ -132,10 +103,7 @@
       text-decoration: none;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 25px;
-    }
+    .nav-links { display: flex; gap: 25px; }
 
     .nav-links a {
       color: white;
@@ -143,11 +111,7 @@
       font-size: 15px;
     }
 
-    .nav-links a:hover {
-      color: #7ce4cf;
-    }
-
-    /* SEARCH FORM */
+    .nav-links a:hover { color: #7ce4cf; }
 
     .swap-btn {
       background: #e9f3f7;
@@ -156,9 +120,7 @@
       margin-top: 15px;
     }
 
-    .swap-btn:hover {
-      background: #d6eaf1;
-    }
+    .swap-btn:hover { background: #d6eaf1; }
 
     .clear-btn {
       background: #e2e8f0;
@@ -166,15 +128,9 @@
       margin-top: 12px;
     }
 
-    .clear-btn:hover {
-      background: #cbd5e1;
-    }
+    .clear-btn:hover { background: #cbd5e1; }
 
-    /* CITY AUTOCOMPLETE */
-
-    .city-search {
-      position: relative;
-    }
+    .city-search { position: relative; }
 
     .city-suggestions {
       display: none;
@@ -206,13 +162,10 @@
       cursor: pointer;
     }
 
-    .city-option:hover,
-    .city-option:focus {
+    .city-option:hover, .city-option:focus {
       background: #e9f3f7;
       color: #123b5d;
     }
-
-    /* SEARCH RESULTS */
 
     #result {
       margin-top: 28px;
@@ -228,18 +181,10 @@
       margin: 20px 0;
     }
 
-    .search-summary h3 {
-      color: #123b5d;
-      margin: 0 0 10px;
-    }
+    .search-summary h3 { color: #123b5d; margin: 0 0 10px; }
+    .search-summary p { color: #334155; margin: 7px 0; }
 
-    .search-summary p {
-      color: #334155;
-      margin: 7px 0;
-    }
-
-    .website-count,
-    .phone-count {
+    .website-count, .phone-count {
       display: inline-block;
       background: #d1fae5;
       color: #065f46 !important;
@@ -271,10 +216,7 @@
       overflow-wrap: anywhere;
     }
 
-    .result-card strong {
-      font-size: 18px;
-      color: #123b5d;
-    }
+    .result-card strong { font-size: 18px; color: #123b5d; }
 
     .result-card p {
       color: #526477;
@@ -293,17 +235,13 @@
       font-weight: bold;
     }
 
-    .website-link:hover {
-      background: #065d4b;
-    }
+    .website-link:hover { background: #065d4b; }
 
     .source-link {
       color: #176b85;
       text-decoration: underline;
       font-size: 14px;
     }
-
-    /* PHONE BOOKING BUSES */
 
     .phone-bus-card {
       background: #ffffff;
@@ -321,16 +259,8 @@
       font-size: 20px;
     }
 
-    .bus-detail {
-      margin: 10px 0;
-      color: #334155;
-      line-height: 1.6;
-    }
-
-    .bus-detail-title {
-      font-weight: bold;
-      color: #123b5d;
-    }
+    .bus-detail { margin: 10px 0; color: #334155; line-height: 1.6; }
+    .bus-detail-title { font-weight: bold; color: #123b5d; }
 
     .departure-times {
       display: flex;
@@ -384,8 +314,6 @@
       line-height: 1.6;
     }
 
-    /* NOTICES */
-
     .booking-notice {
       background: #f8fafc;
       border-left: 4px solid #087e65;
@@ -396,8 +324,7 @@
       line-height: 1.6;
     }
 
-    .no-routes-message,
-    .info-message {
+    .no-routes-message, .info-message {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       border-radius: 12px;
@@ -416,8 +343,6 @@
       font-weight: 500;
     }
 
-    /* FEATURED ROUTES */
-
     .popular-section {
       max-width: 950px;
       margin: 40px auto;
@@ -425,13 +350,8 @@
       text-align: center;
     }
 
-    .popular-section h2 {
-      color: #123b5d;
-    }
-
-    .popular-section > p {
-      color: #64748b;
-    }
+    .popular-section h2 { color: #123b5d; }
+    .popular-section > p { color: #64748b; }
 
     .popular-grid {
       display: grid;
@@ -448,16 +368,8 @@
       border: 1px solid #e2e8f0;
     }
 
-    .popular-card h3 {
-      color: #123b5d;
-      font-size: 18px;
-    }
-
-    .popular-card button {
-      margin-top: 12px;
-    }
-
-    /* BOOKING PLATFORMS */
+    .popular-card h3 { color: #123b5d; font-size: 18px; }
+    .popular-card button { margin-top: 12px; }
 
     .platforms-section {
       max-width: 950px;
@@ -466,13 +378,8 @@
       text-align: center;
     }
 
-    .platforms-section h2 {
-      color: #123b5d;
-    }
-
-    .platforms-section > p {
-      color: #64748b;
-    }
+    .platforms-section h2 { color: #123b5d; }
+    .platforms-section > p { color: #64748b; }
 
     .platform-grid {
       display: grid;
@@ -489,10 +396,7 @@
       border: 1px solid #e2e8f0;
     }
 
-    .platform-card h3 {
-      color: #123b5d;
-      font-size: 18px;
-    }
+    .platform-card h3 { color: #123b5d; font-size: 18px; }
 
     .platform-card a {
       display: inline-block;
@@ -504,11 +408,7 @@
       margin-top: 10px;
     }
 
-    .platform-card a:hover {
-      background: #065d4b;
-    }
-
-    /* ABOUT */
+    .platform-card a:hover { background: #065d4b; }
 
     .about-section {
       max-width: 900px;
@@ -520,14 +420,8 @@
       text-align: center;
     }
 
-    .about-section h2 {
-      color: #123b5d;
-    }
-
-    .about-section p {
-      color: #526477;
-      line-height: 1.8;
-    }
+    .about-section h2 { color: #123b5d; }
+    .about-section p { color: #526477; line-height: 1.8; }
 
     footer {
       text-align: center;
@@ -536,16 +430,9 @@
       padding: 20px;
     }
 
-    /* MOBILE RESPONSIVE */
-
     @media (max-width: 700px) {
-      header {
-        padding: 35px 15px 75px;
-      }
-
-      header h1 {
-        font-size: 27px;
-      }
+      header { padding: 35px 15px 75px; }
+      header h1 { font-size: 27px; }
 
       .container {
         margin: -40px 15px 25px;
@@ -563,64 +450,40 @@
         gap: 15px;
       }
 
-      .nav-logo {
-        font-size: 18px;
-      }
+      .nav-logo { font-size: 18px; }
 
       .about-section {
         margin: 25px 15px;
         padding: 25px;
       }
 
-      .platform-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .platform-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 600px) {
-      .popular-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .popular-section {
-        padding: 15px;
-      }
-
-      .container {
-        padding: 20px;
-      }
+      .popular-grid { grid-template-columns: 1fr; }
+      .popular-section { padding: 15px; }
+      .container { padding: 20px; }
 
       .container h2 {
         font-size: 22px;
         line-height: 1.4;
       }
 
-      #from,
-      #to,
-      #date,
-      .container button {
+      #from, #to, #date, .container button {
         min-height: 48px;
         font-size: 16px;
       }
 
-      .container label {
-        margin-top: 18px;
-      }
-
-      .city-suggestions {
-        max-height: 180px;
-      }
+      .container label { margin-top: 18px; }
+      .city-suggestions { max-height: 180px; }
 
       .city-option {
         padding: 14px;
         font-size: 16px;
       }
 
-      .search-summary,
-      .result-card,
-      .phone-bus-card {
-        padding: 16px;
-      }
+      .search-summary, .result-card, .phone-bus-card { padding: 16px; }
 
       .website-link {
         display: block;
@@ -628,35 +491,25 @@
         padding: 13px 16px;
       }
 
-      .website-count,
-      .phone-count {
+      .website-count, .phone-count {
         font-size: 13px;
         padding: 8px 12px;
       }
 
-      .phone-number-link {
-        font-size: 15px;
-      }
+      .phone-number-link { font-size: 15px; }
     }
 
     @media (max-width: 420px) {
-      .platform-grid {
-        grid-template-columns: 1fr;
-      }
+      .platform-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-
   <nav class="navbar">
     <div class="nav-container">
-
-      <a href="#home" class="nav-logo">
-        🚌 BusFinder LK
-      </a>
+      <a href="#home" class="nav-logo">🚌 BusFinder LK</a>
 
       <div class="nav-links">
         <a href="#home">Home</a>
@@ -665,119 +518,60 @@
         <a href="#platforms">Platforms</a>
         <a href="#about">About</a>
       </div>
-
     </div>
   </nav>
 
-  <!-- HEADER -->
-
   <header id="home">
     <h1>🚌 BusFinder LK</h1>
-    <p>
-      Find Bus Booking Websites and Phone Booking Buses
-    </p>
+    <p>Find Bus Booking Websites and Phone Booking Buses</p>
   </header>
 
-  <!-- SEARCH FORM -->
-
   <div class="container" id="search">
-
     <h2>Search Bus Routes</h2>
 
     <label for="from">From</label>
-
     <div class="city-search">
-      <input
-        type="text"
-        id="from"
-        placeholder="Type departure city..."
-        autocomplete="off"
-      >
-
-      <div
-        id="fromSuggestions"
-        class="city-suggestions"
-      ></div>
+      <input type="text" id="from" placeholder="Type departure city..." autocomplete="off">
+      <div id="fromSuggestions" class="city-suggestions"></div>
     </div>
 
-    <button
-      type="button"
-      class="swap-btn"
-      onclick="swapLocations()"
-    >
+    <button type="button" class="swap-btn" onclick="swapLocations()">
       ↕ Swap Locations
     </button>
 
     <label for="to">To</label>
-
     <div class="city-search">
-      <input
-        type="text"
-        id="to"
-        placeholder="Type destination city..."
-        autocomplete="off"
-      >
-
-      <div
-        id="toSuggestions"
-        class="city-suggestions"
-      ></div>
+      <input type="text" id="to" placeholder="Type destination city..." autocomplete="off">
+      <div id="toSuggestions" class="city-suggestions"></div>
     </div>
 
     <label for="date">Travel Date</label>
-
     <input type="date" id="date">
 
-    <button type="button" onclick="searchBus()">
-      Search Bus Routes
-    </button>
+    <button type="button" onclick="searchBus()">Search Bus Routes</button>
 
-    <button
-      type="button"
-      class="clear-btn"
-      onclick="clearSearch()"
-    >
+    <button type="button" class="clear-btn" onclick="clearSearch()">
       Clear Search
     </button>
 
     <div id="result" aria-live="polite"></div>
-
   </div>
 
-  <!-- FEATURED ROUTES -->
-
   <section class="popular-section" id="popular">
-
     <h2>🚌 Featured Bus Routes</h2>
-
-    <p>
-      Select a route to quickly fill your search.
-    </p>
-
+    <p>Select a route to quickly fill your search.</p>
     <div class="popular-grid" id="popularRoutes"></div>
-
   </section>
-
-  <!-- BOOKING PLATFORMS -->
 
   <section class="platforms-section" id="platforms">
-
     <h2>🚌 All Booking Websites</h2>
-
-    <p>
-      Explore bus booking platforms in Sri Lanka.
-    </p>
-
-    <!-- All unique websites are loaded automatically from routes.js -->
+    <p>Explore bus booking platforms in Sri Lanka.</p>
     <div class="platform-grid" id="allBookingPlatforms"></div>
   </section>
-
-  <!-- LOAD BUS ROUTES DATA -->
 
   <script src="routes.js"></script>
 
   <script>
-
     // CITY LIST
 
     const cities = [
@@ -827,7 +621,6 @@
       "Puththalam",
       "Chilaw",
       "Polonnaruwa"
-
     ];
 
     // DATE
@@ -863,7 +656,6 @@
     // CITY AUTOCOMPLETE
 
     function setupCityAutocomplete(inputId, suggestionsId) {
-
       const input = document.getElementById(inputId);
       const suggestions = document.getElementById(suggestionsId);
 
@@ -873,9 +665,7 @@
       }
 
       input.addEventListener("input", function() {
-
         const query = input.value.trim().toLowerCase();
-
         suggestions.innerHTML = "";
 
         if (query === "") {
@@ -893,7 +683,6 @@
         }
 
         matches.forEach(city => {
-
           const option = document.createElement("button");
 
           option.type = "button";
@@ -907,7 +696,6 @@
           });
 
           suggestions.appendChild(option);
-
         });
 
         suggestions.style.display = "block";
@@ -932,7 +720,6 @@
     // SWAP LOCATIONS
 
     function swapLocations() {
-
       const fromInput = document.getElementById("from");
       const toInput = document.getElementById("to");
 
@@ -943,14 +730,12 @@
 
       document.getElementById("fromSuggestions").style.display = "none";
       document.getElementById("toSuggestions").style.display = "none";
-
       document.getElementById("result").innerHTML = "";
     }
 
     // SHOW ERROR OR INFORMATION MESSAGE
 
     function showMessage(container, message, type) {
-
       const box = document.createElement("div");
 
       box.className =
@@ -959,14 +744,12 @@
           : "info-message";
 
       box.textContent = message;
-
       container.appendChild(box);
     }
 
     // CLEAR SEARCH
 
     function clearSearch() {
-
       document.getElementById("from").value = "";
       document.getElementById("to").value = "";
       document.getElementById("date").value = "";
@@ -979,15 +762,12 @@
     // FEATURED ROUTES
 
     function displayFeaturedRoutes() {
-
       const container = document.getElementById("popularRoutes");
-
       container.innerHTML = "";
 
       const featuredRoutes = busRoutes.slice(0, 4);
 
       featuredRoutes.forEach(route => {
-
         const card = document.createElement("div");
         card.className = "popular-card";
 
@@ -1008,10 +788,8 @@
     }
 
     function selectFeaturedRoute(from, to) {
-
       document.getElementById("from").value = from;
       document.getElementById("to").value = to;
-
       document.getElementById("result").innerHTML = "";
 
       document.getElementById("search").scrollIntoView({
@@ -1022,13 +800,11 @@
     displayFeaturedRoutes();
 
     // DISPLAY ALL UNIQUE BOOKING WEBSITES FROM EVERY ROUTE
-    function displayAllBookingPlatforms() {
 
+    function displayAllBookingPlatforms() {
       const container = document.getElementById("allBookingPlatforms");
       container.innerHTML = "";
 
-      // Keep these general platforms visible even if they are not assigned
-      // to a specific route in routes.js.
       const platforms = [
         { name: "Magiya.lk", url: "https://magiya.lk" },
         { name: "Bus.lk", url: "https://bus.lk" },
@@ -1038,7 +814,6 @@
         { name: "SLTB eSeat", url: "https://sltb.eseat.lk" }
       ];
 
-      // Add every website listed in the route data.
       if (typeof busRoutes !== "undefined" && Array.isArray(busRoutes)) {
         busRoutes.forEach(route => {
           if (route && Array.isArray(route.websites)) {
@@ -1054,12 +829,12 @@
         });
       }
 
-      // Remove duplicates by website name (case-insensitive).
       const uniquePlatforms = [];
       const seenNames = new Set();
 
       platforms.forEach(website => {
         const key = website.name.trim().toLowerCase();
+
         if (key && website.url && !seenNames.has(key)) {
           seenNames.add(key);
           uniquePlatforms.push(website);
@@ -1068,7 +843,6 @@
 
       uniquePlatforms.sort((a, b) => a.name.localeCompare(b.name));
 
-      // Create a card for each unique website.
       uniquePlatforms.forEach(website => {
         const card = document.createElement("div");
         card.className = "platform-card";
@@ -1100,7 +874,6 @@
       websiteCount,
       phoneBusCount
     ) {
-
       const summary = document.createElement("div");
       summary.className = "search-summary";
 
@@ -1141,7 +914,6 @@
     // BOOKING WEBSITE NOTICE
 
     function showBookingNotice(container) {
-
       const notice = document.createElement("div");
       notice.className = "booking-notice";
 
@@ -1156,7 +928,6 @@
     // PHONE BOOKING NOTICE
 
     function showPhoneNotice(container) {
-
       const notice = document.createElement("div");
       notice.className = "booking-notice";
 
@@ -1172,7 +943,6 @@
     // AUTO SCROLL
 
     function scrollToResults() {
-
       document.getElementById("result").scrollIntoView({
         behavior: "smooth",
         block: "start"
@@ -1182,7 +952,6 @@
     // FORMAT PHONE NUMBER FOR DISPLAY
 
     function formatPhoneNumber(number) {
-
       const cleaned = String(number).replace(/\D/g, "");
 
       if (cleaned.length === 10) {
@@ -1196,10 +965,27 @@
       return String(number);
     }
 
+    // BUILD BOOKING URL WITH SEARCH DETAILS
+
+    function buildBookingUrl(website, from, to, date) {
+      try {
+        const bookingUrl = new URL(website.url);
+
+        bookingUrl.searchParams.set("from", from);
+        bookingUrl.searchParams.set("to", to);
+        bookingUrl.searchParams.set("date", date);
+
+        return bookingUrl.toString();
+
+      } catch (error) {
+        console.error("Invalid booking website URL:", website.url);
+        return website.url;
+      }
+    }
+
     // DISPLAY BOOKING WEBSITES
 
-    function displayBookingWebsites(container, websites) {
-
+    function displayBookingWebsites(container, websites, from, to, date) {
       if (websites.length === 0) {
         return;
       }
@@ -1209,11 +995,9 @@
       heading.textContent = "🌐 Booking Websites";
 
       container.appendChild(heading);
-
       showBookingNotice(container);
 
       websites.forEach(website => {
-
         const card = document.createElement("div");
         card.className = "result-card";
 
@@ -1221,20 +1005,18 @@
         name.textContent = website.name;
 
         const status = document.createElement("p");
-        status.textContent =
-          "Route information: " + website.status;
+        status.textContent = "Route information: " + website.status;
 
         const note = document.createElement("p");
         note.textContent =
-          "Check schedules and seat availability " +
-          "on the booking website.";
+          "Your selected route and travel date will be sent to the booking website if supported.";
 
         const link = document.createElement("a");
-        link.href = website.url;
+        link.href = buildBookingUrl(website, from, to, date);
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.className = "website-link";
-        link.textContent = "Visit Booking Website";
+        link.textContent = "Continue Booking";
 
         card.appendChild(name);
         card.appendChild(status);
@@ -1242,7 +1024,6 @@
         card.appendChild(link);
 
         if (website.source) {
-
           const source = document.createElement("p");
           const sourceLink = document.createElement("a");
 
@@ -1257,12 +1038,8 @@
         }
 
         if (website.lastChecked) {
-
           const checked = document.createElement("p");
-
-          checked.textContent =
-            "Last checked: " + website.lastChecked;
-
+          checked.textContent = "Last checked: " + website.lastChecked;
           card.appendChild(checked);
         }
 
@@ -1272,12 +1049,7 @@
 
     // DISPLAY PHONE BOOKING BUSES
 
-    function displayPhoneBuses(
-      container,
-      phoneBuses,
-      departureCity
-    ) {
-
+    function displayPhoneBuses(container, phoneBuses, departureCity) {
       if (phoneBuses.length === 0) {
         return;
       }
@@ -1287,64 +1059,45 @@
       heading.textContent = "📞 Phone Booking Buses";
 
       container.appendChild(heading);
-
       showPhoneNotice(container);
 
       phoneBuses.forEach(bus => {
-
         const card = document.createElement("div");
         card.className = "phone-bus-card";
 
-        // BUS NAME
-
         const name = document.createElement("h4");
         name.textContent = "🚌 " + bus.name;
-
         card.appendChild(name);
-
-        // DEPARTURE CITY
 
         const departureLabel = document.createElement("p");
         departureLabel.className = "bus-detail";
-
-        departureLabel.textContent =
-          "Departure from: " + departureCity;
-
+        departureLabel.textContent = "Departure from: " + departureCity;
         card.appendChild(departureLabel);
 
-        // GET CORRECT DEPARTURE TIMES
-        // DEPENDS ON SEARCH DIRECTION
-
         const departureTimes =
-          bus.departureTimes &&
-          bus.departureTimes[departureCity]
+          bus.departureTimes && bus.departureTimes[departureCity]
             ? bus.departureTimes[departureCity]
             : [];
 
         const timeTitle = document.createElement("p");
         timeTitle.className = "bus-detail-title";
         timeTitle.textContent = "⏰ Departure Times:";
-
         card.appendChild(timeTitle);
 
         if (departureTimes.length > 0) {
-
           const timeContainer = document.createElement("div");
           timeContainer.className = "departure-times";
 
           departureTimes.forEach(time => {
-
             const timeBadge = document.createElement("span");
             timeBadge.className = "time-badge";
             timeBadge.textContent = time;
-
             timeContainer.appendChild(timeBadge);
           });
 
           card.appendChild(timeContainer);
 
         } else {
-
           const noTime = document.createElement("p");
           noTime.className = "bus-detail";
           noTime.textContent =
@@ -1353,12 +1106,9 @@
           card.appendChild(noTime);
         }
 
-        // CONTACT NUMBERS
-
         const phoneTitle = document.createElement("p");
         phoneTitle.className = "bus-detail-title";
         phoneTitle.textContent = "📱 Contact Numbers:";
-
         card.appendChild(phoneTitle);
 
         const phoneContainer = document.createElement("div");
@@ -1369,23 +1119,16 @@
           : [];
 
         numbers.forEach(number => {
-
-          const cleanedNumber =
-            String(number).replace(/[^\d+]/g, "");
+          const cleanedNumber = String(number).replace(/[^\d+]/g, "");
 
           if (!cleanedNumber) {
             return;
           }
 
           const phoneLink = document.createElement("a");
-
-          // OPEN PHONE DIALER
           phoneLink.href = "tel:" + cleanedNumber;
-
           phoneLink.className = "phone-number-link";
-
-          phoneLink.textContent =
-            "📞 " + formatPhoneNumber(number);
+          phoneLink.textContent = "📞 " + formatPhoneNumber(number);
 
           phoneLink.setAttribute(
             "aria-label",
@@ -1397,17 +1140,13 @@
 
         card.appendChild(phoneContainer);
 
-        // PHONE NOTICE
-
         const note = document.createElement("p");
         note.className = "phone-note";
-
         note.textContent =
           "Tap a phone number to open your phone dialer. " +
           "You can choose whether to make the call.";
 
         card.appendChild(note);
-
         container.appendChild(card);
       });
     }
@@ -1415,7 +1154,6 @@
     // MAIN SEARCH FUNCTION
 
     function searchBus() {
-
       const fromInput = document
         .getElementById("from")
         .value
@@ -1428,17 +1166,12 @@
 
       const from = getValidCity("from");
       const to = getValidCity("to");
-
       const date = dateInput.value;
 
       const result = document.getElementById("result");
-
       result.innerHTML = "";
 
-      // CHECK EMPTY FIELDS
-
       if (!fromInput || !toInput || !date) {
-
         showMessage(
           result,
           "Please select departure, destination and travel date.",
@@ -1449,10 +1182,7 @@
         return;
       }
 
-      // CHECK VALID CITIES
-
       if (!from || !to) {
-
         showMessage(
           result,
           "Please select a valid city from the suggestions.",
@@ -1463,10 +1193,7 @@
         return;
       }
 
-      // CHECK SAME LOCATIONS
-
       if (from === to) {
-
         showMessage(
           result,
           "Departure and destination cannot be the same.",
@@ -1477,10 +1204,7 @@
         return;
       }
 
-      // CHECK PAST DATE
-
       if (date < getToday()) {
-
         showMessage(
           result,
           "Please select today or a future date.",
@@ -1491,14 +1215,10 @@
         return;
       }
 
-      // FIND ROUTE IN BOTH DIRECTIONS
-
       const route = busRoutes.find(bus =>
         (bus.from === from && bus.to === to) ||
         (bus.from === to && bus.to === from)
       );
-
-      // GET WEBSITES AND PHONE BUSES
 
       const websites =
         route && Array.isArray(route.websites)
@@ -1510,8 +1230,6 @@
           ? route.phoneBuses
           : [];
 
-      // DISPLAY SEARCH SUMMARY
-
       showSearchSummary(
         result,
         from,
@@ -1521,10 +1239,7 @@
         phoneBuses.length
       );
 
-      // NO RESULTS FOUND
-
       if (websites.length === 0 && phoneBuses.length === 0) {
-
         const message = document.createElement("div");
         message.className = "no-routes-message";
 
@@ -1534,30 +1249,21 @@
           "Please try another route.";
 
         result.appendChild(message);
-
         scrollToResults();
         return;
       }
 
-      // DISPLAY WEBSITES IF AVAILABLE
+      // PASS SEARCH VALUES TO BOOKING WEBSITE LINKS
 
-      displayBookingWebsites(result, websites);
-
-      // DISPLAY PHONE BUSES IF AVAILABLE
+      displayBookingWebsites(result, websites, from, to, date);
 
       displayPhoneBuses(result, phoneBuses, from);
 
-      // SCROLL TO RESULTS
-
       scrollToResults();
     }
-
   </script>
 
-  <!-- ABOUT -->
-
   <section class="about-section" id="about">
-
     <h2>About BusFinder LK</h2>
 
     <p>
@@ -1577,10 +1283,7 @@
       Bookings and seat availability are handled
       by external booking platforms and bus operators.
     </p>
-
   </section>
-
-  <!-- FOOTER -->
 
   <footer>
     <p>© 2026 BusFinder LK. All rights reserved.</p>
